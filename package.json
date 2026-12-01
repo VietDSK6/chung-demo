@@ -1,0 +1,17 @@
+{
+  "name": "chung-expenses",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sổ chi tiêu và chia tiền cho nhóm nhỏ",
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "release:v1": "node scripts/set-release.mjs v1",
+    "release:v2": "node scripts/set-release.mjs v2",
+    "verify": "node scripts/verify.mjs"
+  }
+}

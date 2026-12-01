@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214737">
+  <meta name="description" content="Chung giúp nhóm nhỏ ghi khoản chi, chia tiền và biết ai cần trả ai. Dữ liệu được lưu trên trình duyệt của bạn.">
+  <title>Chung — Chi tiêu cùng nhau</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="wordmark" href="/" aria-label="Chung, trang chủ">chung<span>✳</span></a>
+      <p class="brand-note">Chia tiền. Giữ niềm vui.</p>
+      <div class="group-label">SỔ CỦA NHÓM</div>
+      <div class="group-switch"><span class="group-mark" aria-hidden="true">⌁</span><div><strong id="sidebar-group">Đang mở sổ…</strong><small id="sidebar-count"></small></div></div>
+      <nav class="main-nav" aria-label="Chức năng">
+        <button class="nav-item" data-view="expenses" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6M9 12h6"/></svg>Khoản chi<span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="settlement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>Chia tiền</button>
+        <button class="nav-item" data-view="group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg>Nhóm & bản sao</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="storage-symbol" aria-hidden="true">▣</span><div><strong>Lưu trên trình duyệt này</strong><p>Mang theo sổ bằng bản sao JSON.</p></div></div>
+      <div class="release-line"><span id="release-version">Chung</span><span id="release-platform">Đang kết nối</span></div>
+    </aside>
+
+    <main id="main" class="workspace">
+      <header class="topbar"><p>KHÔNG GIAN CHUNG <span>/</span> <strong id="top-group"></strong></p><span id="sample-badge" class="sample-badge" hidden>Dữ liệu mẫu</span></header>
+      <div id="storage-warning" class="notice notice--error" role="alert" hidden><span id="storage-warning-text"></span><button id="download-recovery" class="text-button" hidden>Tải bản lưu cũ</button></div>
+      <section class="page-heading"><div><p id="page-eyebrow" class="eyebrow">ÍT TÍNH TOÁN, NHIỀU KỶ NIỆM</p><h1 id="page-title">Mỗi khoản chi,<br>một chuyện vui.</h1><p id="page-description">Ghi lại những gì cả nhóm đã chi. Phần chia tiền, để Chung lo.</p></div><button id="add-expense" class="button button--primary"><span aria-hidden="true">+</span> Thêm khoản chi</button></section>
+
+      <section id="expenses-view" aria-label="Khoản chi">
+        <div class="overview"><div class="total-block"><span class="eyebrow">CẢ NHÓM ĐÃ CHI</span><div id="total-amount" class="total-amount">—</div><p id="total-description">Đang đọc khoản chi…</p></div><div class="settle-teaser"><div class="teaser-art" aria-hidden="true"><span>+</span><span>÷</span><span>=</span></div><div><h2>Tiền bạc rõ ràng.<br>Bạn bè thoải mái.</h2><button class="text-button" data-view="settlement">Xem cách chia tiền</button></div></div></div>
+        <div class="content-grid"><section class="expense-section"><div class="section-heading"><h2>Các khoản chi <span id="expense-count"></span></h2><button id="export-csv" class="text-button" hidden>Xuất CSV <span class="new-label">Mới</span></button></div>
+          <div class="filters"><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Tìm khoản chi hoặc ghi chú</span><input id="search" type="search" placeholder="Tìm một khoản chi…" maxlength="100"></label><label><span class="sr-only">Lọc người trả</span><select id="payer-filter"><option value="">Tất cả người trả</option></select></label><label><span class="sr-only">Sắp xếp</span><select id="sort"><option value="date">Mới nhất</option><option value="amount">Số tiền lớn nhất</option></select></label></div>
+          <div class="table-scroll"><table class="expense-table"><caption class="sr-only">Danh sách khoản chi của nhóm</caption><thead><tr><th scope="col">KHOẢN CHI</th><th scope="col">NGƯỜI TRẢ</th><th scope="col" class="amount-cell">SỐ TIỀN</th><th scope="col"><span class="sr-only">Thao tác</span></th></tr></thead><tbody id="expense-rows"></tbody></table></div>
+          <div id="expense-empty" class="empty-state" hidden><span aria-hidden="true">⌁</span><h3 id="empty-title">Chưa có khoản chi nào</h3><p id="empty-description">Thêm khoản chi đầu tiên để bắt đầu chia tiền.</p></div><div class="list-footer"><span id="filtered-count"></span><span>Đơn vị: Việt Nam đồng</span></div>
+        </section><aside class="member-aside"><div class="section-heading"><h2>Phần của mỗi người</h2><span class="tiny-mark" aria-hidden="true">✳</span></div><p class="aside-description">Số dư sau khi chia các khoản chi theo người tham gia.</p><div id="balance-preview"></div><p class="aside-footnote">Dương: được nhận lại<br>Âm: cần trả thêm</p><button class="button button--outline" data-view="settlement">Xem chi tiết chia tiền</button></aside></div>
+      </section>
+
+      <section id="settlement-view" aria-label="Chia tiền" hidden><div class="notice">Đây là gợi ý chuyển khoản để cân bằng sổ. Chung không chuyển tiền và không theo dõi thanh toán thực tế.</div><div id="api-error" class="notice notice--error" role="alert" hidden><span id="api-error-text"></span><button id="retry-api" class="text-button">Thử tính lại</button></div><div class="settlement-grid"><section><div class="section-heading"><h2>Ai cần trả ai?</h2><span id="transfer-count" class="pill"></span></div><div id="transfers" class="transfers"></div><p class="subtle">Chia đều giữa những người tham gia từng khoản. Phần lẻ 1 đồng được phân bổ theo thứ tự mã thành viên cố định.</p></section><section class="balance-section"><h2>Sổ cân bằng</h2><div class="table-scroll"><table class="balance-table"><thead><tr><th>Thành viên</th><th>Đã trả</th><th>Phần chịu</th><th>Số dư</th></tr></thead><tbody id="balance-rows"></tbody></table></div><p class="subtle">Tổng số dư luôn bằng 0 đồng. Đây là số dư tính từ khoản chi, chưa trừ giao dịch ngoài sổ.</p></section></div></section>
+
+      <section id="group-view" aria-label="Nhóm và bản sao" hidden><div class="settings-grid"><section class="settings-section"><div class="section-heading"><h2>Một nhóm, một cuốn sổ</h2><span class="tiny-mark" aria-hidden="true">⌁</span></div><form id="group-name-form"><label class="field-label" for="group-name">Tên nhóm</label><div class="inline-form"><input id="group-name" required maxlength="60"><button class="button button--outline" type="submit">Lưu tên</button></div></form><h3 class="members-title">Thành viên <span id="member-count"></span></h3><div id="member-list"></div><form id="member-form" class="inline-form member-add"><label class="sr-only" for="member-name">Tên thành viên mới</label><input id="member-name" placeholder="Tên thành viên mới" required maxlength="40"><button class="button button--outline" type="submit">Thêm</button></form><p class="subtle">Tối đa 20 người. Thành viên đã xuất hiện trong khoản chi cần được giữ lại hoặc thay ở các khoản chi trước khi xóa.</p></section>
+        <section class="backup-section"><p class="eyebrow">GIỮ SỔ THEO CÁCH CỦA BẠN</p><h2>Cuốn sổ này<br>là của nhóm bạn.</h2><p>Dữ liệu nằm trên trình duyệt hiện tại. Hai địa chỉ website có hai bản lưu riêng. Tải bản sao để chuyển thiết bị hoặc chuyển sang địa chỉ khác.</p><button id="export-json" class="button button--primary">Tải bản sao JSON</button><button id="import-json" class="button button--outline">Nhập từ bản sao</button><input id="import-file" type="file" accept="application/json,.json" hidden><p class="subtle">File nhập phải đúng định dạng Chung, tối đa 512 KiB. Việc nhập sẽ thay sổ đang mở sau khi bạn xác nhận.</p><div class="new-ledger"><h3>Bắt đầu một câu chuyện khác</h3><p>Tạo sổ trống với một thành viên, rồi thêm mọi người.</p><button id="new-ledger" class="text-button">Tạo sổ mới</button></div></section></div><div class="privacy-note"><strong>Dữ liệu & quyền riêng tư</strong><p>Chung không có tài khoản và không đồng bộ giữa các thành viên. Khi tính chia tiền, khoản chi được gửi tới API cùng website để xử lý; ứng dụng không ghi nội dung khoản chi vào log hoặc lưu vào cơ sở dữ liệu. Hãy dùng dữ liệu giả khi demo.</p></div></section>
+      <footer class="workspace-footer"><span>Ít lăn tăn. Nhiều thời gian bên nhau.</span><span>chung<span aria-hidden="true">✳</span></span></footer>
+    </main>
+  </div>
+
+  <dialog id="expense-dialog" aria-labelledby="expense-dialog-title"><form id="expense-form"><div class="dialog-heading"><div><p class="eyebrow">GHI MỘT CHÚT, NHẸ ĐẦU HƠN</p><h2 id="expense-dialog-title">Thêm khoản chi</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Đóng">×</button></div><input id="expense-id" type="hidden"><div class="form-fields"><label>Tên khoản chi<input id="expense-title" required maxlength="80" placeholder="Ví dụ: Bữa tối cả nhóm" autofocus></label><div class="form-pair"><label>Số tiền (đồng)<input id="expense-amount" type="number" inputmode="numeric" required min="1" max="1000000000" step="1" placeholder="250000"></label><label>Ngày chi<input id="expense-date" type="date" required></label></div><div class="form-pair"><label>Người trả<select id="expense-payer" required></select></label><label>Nhóm khoản chi<select id="expense-category"><option value="food">Ăn uống</option><option value="stay">Chỗ ở</option><option value="transport">Di chuyển</option><option value="fun">Vui chơi</option><option value="other">Khác</option></select></label></div><fieldset><legend>Chia đều cho</legend><div id="expense-participants" class="participant-options"></div><p class="subtle">Chọn ít nhất một người; người trả có thể không tham gia chia.</p></fieldset><label>Ghi chú <span class="optional">không bắt buộc</span><textarea id="expense-note" rows="2" maxlength="300" placeholder="Thêm một chi tiết nhỏ…"></textarea></label></div><p id="expense-form-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="cancel-expense" class="button button--outline">Hủy</button><button type="submit" class="button button--primary">Lưu khoản chi</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="notice">Chung cần JavaScript để lưu sổ và tính chia tiền. Hãy bật JavaScript trong trình duyệt.</p></noscript>
+</body>
+</html>

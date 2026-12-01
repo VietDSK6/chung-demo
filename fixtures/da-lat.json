@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "currency": "VND",
+  "id": "dalat",
+  "name": "Đà Lạt, đi thôi!",
+  "members": [
+    {
+      "id": "an",
+      "name": "An"
+    },
+    {
+      "id": "binh",
+      "name": "Bình"
+    },
+    {
+      "id": "chi",
+      "name": "Chi"
+    },
+    {
+      "id": "dung",
+      "name": "Dũng"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "homestay",
+      "title": "Homestay hai đêm",
+      "amount": 1600000,
+      "payerId": "an",
+      "participantIds": [
+        "an",
+        "binh",
+        "chi",
+        "dung"
+      ],
+      "category": "stay",
+      "date": "2026-11-29",
+      "note": "Căn gác nhỏ gần trung tâm"
+    },
+    {
+      "id": "car",
+      "title": "Thuê xe máy",
+      "amount": 480000,
+      "payerId": "binh",
+      "participantIds": [
+        "an",
+        "binh",
+        "chi",
+        "dung"
+      ],
+      "category": "transport",
+      "date": "2026-11-30",
+      "note": "Hai xe, hai ngày"
+    },
+    {
+      "id": "dinner",
+      "title": "Lẩu gà lá é",
+      "amount": 520000,
+      "payerId": "chi",
+      "participantIds": [
+        "an",
+        "binh",
+        "chi",
+        "dung"
+      ],
+      "category": "food",
+      "date": "2026-11-30",
+      "note": ""
+    },
+    {
+      "id": "coffee",
+      "title": "Cà phê sáng",
+      "amount": 240000,
+      "payerId": "dung",
+      "participantIds": [
+        "an",
+        "binh",
+        "chi",
+        "dung"
+      ],
+      "category": "food",
+      "date": "2026-12-01",
+      "note": "Một chút bình yên trước khi về"
+    }
+  ]
+}
